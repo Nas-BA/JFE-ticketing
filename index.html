@@ -1,556 +1,965 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
+
 <head>
-  meta charset=UTF-8
-  meta name=viewport content=width=device-width, initial-scale=1.0
+    <meta charset="UTF-8">
 
-  titleBA Ticketing Command Centretitle
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  link rel=stylesheet href=style.css
-head
+    <meta name="description" content="BA Ticketing Command Centre - Amadeus and JFE Command Assistant">
 
-body
+    <title>BA Ticketing Command Centre</title>
 
-  !-- HEADER --
-  header class=header
+    <link rel="stylesheet" href="./style.css">
+</head>
 
-    div class=brand
-      img
-        src=ba-logo.png
-        alt=British Airways
-        class=ba-logo
-      
+<body>
 
-      div class=brand-text
-        h1Ticketing Command Centreh1
-        pIOC Crew Control  Amadeus & JFE Assistantp
-      div
-    div
-
-    div class=header-actions
-      button
-        id=themeToggle
-        class=theme-button
-        type=button
-        aria-label=Switch colour theme
-      
-        ◐ Theme
-      button
-    div
-
-  header
-
-
-  !-- MAIN LAYOUT --
-  div class=app-layout
-
-    !-- SIDEBAR --
-    aside class=sidebar
-
-      div class=sidebar-title
-        WORKSPACE
-      div
-
-      nav aria-label=Main navigation
-
-        button class=nav-item active data-page=dashboard
-          Dashboard
-        button
-
-        button class=nav-item data-page=normal
-          Normal Operations
-        button
-
-        button class=nav-item data-page=resilience
-          Resilience Agreement
-        button
-
-        button class=nav-item data-page=availability
-          Availability Search
-        button
-
-        button class=nav-item data-page=protect
-          Protect Booking
-        button
-
-        button class=nav-item data-page=cancel
-          Cancel Booking
-        button
-
-        button class=nav-item data-page=library
-          Command Library
-        button
-
-      nav
-
-      div class=sidebar-footer
-        pBA Ticketing Command Centrep
-        spanVersion 1.0span
-      div
-
-    aside
-
-
-    !-- CONTENT --
-    main class=main-content
-
-      !-- DASHBOARD --
-      section id=dashboard class=page active
-
-        div class=page-heading
-          span class=eyebrowWELCOMEspan
-          h2Ticketing Command Centreh2
-          p
-            Generate Amadeus and JFE commands quickly,
-            accurately and with guided instructions.
-          p
-        div
-
-        div class=dashboard-grid
-
-          button class=dashboard-card data-page=normal
-            span class=card-number01span
-            h3Normal Operationsh3
-            p
-              Generate positioning crew bookings
-              using the standard JFE workflow.
-            p
-            span class=card-linkOpen Tool →span
-          button
-
-          button class=dashboard-card resilience-card data-page=resilience
-            span class=card-number02span
-            h3Resilience Agreementh3
-            p
-              Create crew bookings under the
-              applicable resilience agreement.
-            p
-            span class=card-linkOpen Tool →span
-          button
-
-          button class=dashboard-card data-page=availability
-            span class=card-number03span
-            h3Availability Searchh3
-            p
-              Build Amadeus availability commands
-              without memorising the entries.
-            p
-            span class=card-linkOpen Tool →span
-          button
-
-          button class=dashboard-card data-page=protect
-            span class=card-number04span
-            h3Protect Bookingh3
-            p
-              Retrieve a PNR and generate the
-              booking protection sequence.
-            p
-            span class=card-linkOpen Tool →span
-          button
-
-          button class=dashboard-card data-page=cancel
-            span class=card-number05span
-            h3Cancel Bookingh3
-            p
-              Follow a guided PNR itinerary
-              cancellation workflow.
-            p
-            span class=card-linkOpen Tool →span
-          button
-
-          button class=dashboard-card data-page=library
-            span class=card-number06span
-            h3Command Libraryh3
-            p
-              Search Amadeus entries and understand
-              what each command does.
-            p
-            span class=card-linkOpen Tool →span
-          button
-
-        div
-
-        div class=info-banner
-          strongImportantstrong
-          This tool generates commands for use in Amadeus.
-          It does not connect directly to live reservations
-          or flight availability.
-        div
-
-      section
-
-
-      !-- NORMAL OPERATIONS --
-      section id=normal class=page
-
-        div class=page-heading
-          span class=eyebrowJFE BOOKINGspan
-          h2Normal Operationsh2
-          p
-            Generate positioning crew booking commands.
-          p
-        div
-
-        div class=panel
-
-          h3Before you beginh3
-
-          p
-            Please check flight availability,
-            confirm the correct booking class
-            and identify the flight number.
-          p
-
-          div class=button-group
-
-            button
-              class=btn btn-secondary
-              data-page=availability
-            
-              Help Me Check Availability
-            button
-
-            button
-              class=btn btn-primary
-              id=startNormal
-            
-              I've Checked Availability
-            button
-
-          div
-
-        div
-
-        div id=normalBookingTooldiv
-
-      section
-
-
-      !-- RESILIENCE --
-      section id=resilience class=page
-
-        div class=page-heading
-          span class=eyebrowRESILIENCEspan
-          h2Resilience Agreementh2
-          p
-            Positioning crew booking under
-            the resilience agreement.
-          p
-        div
-
-        div class=panel warning-panel
-
-          h3Resilience Booking Requirementsh3
-
-          p
-            Tier 1, CAT 6, over 14 hours outbound.
-          p
-
-          label class=checkbox-row
-            input type=checkbox id=resilienceCheck1
-            span
-              I confirm availability and the applicable
-              booking class have been checked.
-            span
-          label
-
-          label class=checkbox-row
-            input type=checkbox id=resilienceCheck2
-            span
-              I confirm the booking meets the
-              resilience agreement requirements.
-            span
-          label
-
-          button
-            class=btn btn-primary
-            id=startResilience
-            disabled
-          
-            Continue to Booking
-          button
-
-        div
-
-        div id=resilienceBookingTooldiv
-
-      section
-
-
-      !-- AVAILABILITY --
-      section id=availability class=page
-
-        div class=page-heading
-          span class=eyebrowAMADEUSspan
-          h2Availability Searchh2
-          p
-            Enter your route and select the
-            required availability options.
-          p
-        div
-
-        div class=panel
-
-          div class=form-grid
-
-            div class=form-field
-              label for=availabilityFromFromlabel
-              input
-                id=availabilityFrom
-                maxlength=3
-                placeholder=LHR
-                autocomplete=off
-              
-            div
-
-            div class=form-field
-              label for=availabilityToTolabel
-              input
-                id=availabilityTo
-                maxlength=3
-                placeholder=BOM
-                autocomplete=off
-              
-            div
-
-            div class=form-field
-              label for=availabilityDateTravel Datelabel
-              input
-                type=date
-                id=availabilityDate
-              
-            div
-
-          div
-
-          div class=form-grid
-
-            div class=form-field
-              label for=availabilityTypeSearch Typelabel
-
-              select id=availabilityType
-                option value=ANAvailability Nowoption
-                option value=SNScheduled Flightsoption
-                option value=TNTimetableoption
-              select
-            div
-
-            div class=form-field
-              label for=airlineFilterAirline Filterlabel
-
-              select id=airlineFilter
-                option value=Standard Searchoption
-                option value=A+BABritish Airways Onlyoption
-                option value=A+YYExclude Codesharesoption
-              select
-            div
-
-          div
-
-          button
-            id=advancedAvailabilityToggle
-            class=btn btn-secondary
-            type=button
-            aria-expanded=false
-            aria-controls=advancedAvailability
-          
-            Advanced Options
-          button
-
-          div id=advancedAvailability hidden
-
-            div class=form-grid
-
-              div class=form-field
-                label for=availabilityCabinCabinlabel
-                select id=availabilityCabin
-                  option value=Any Cabinoption
-                  option value=CCluboption
-                select
-              div
-
-              div class=form-field
-                label for=availabilityClassBooking Classlabel
-                input
-                  id=availabilityClass
-                  maxlength=1
-                  placeholder=J
-                
-              div
-
-            div
-
-          div
-
-          button
-            class=btn btn-primary
-            id=generateAvailability
-          
-            Generate Availability Command
-          button
-
-        div
-
-        div class=panel result-panel
-
-          h3Generated Commandh3
-
-          div class=command-output
-            code id=availabilityResult
-              Enter your search details.
-            code
-
-            button
-              class=btn btn-copy
-              id=copyAvailability
-            
-              Copy
-            button
-          div
-
-          p id=availabilityDescription class=descriptionp
-
-        div
-
-      section
-
-
-      !-- PROTECT BOOKING --
-      section id=protect class=page
-
-        div class=page-heading
-          span class=eyebrowPNR MANAGEMENTspan
-          h2Protect Bookingh2
-          p
-            Generate the commands required
-            to protect an existing booking.
-          p
-        div
-
-        div class=panel
-
-          label for=protectPNRBooking Referencelabel
-
-          input
-            id=protectPNR
-            maxlength=6
-            placeholder=ABC123
-            autocomplete=off
-          
-
-          button
-            class=btn btn-primary
-            id=generateProtect
-          
-            Generate Protection Commands
-          button
-
-        div
-
-        div id=protectResultsdiv
-
-      section
-
-
-      !-- CANCEL BOOKING --
-      section id=cancel class=page
-
-        div class=page-heading
-          span class=eyebrowPNR MANAGEMENTspan
-          h2Cancel Bookingh2
-          p
-            Generate the Amadeus commands
-            required to cancel an itinerary.
-          p
-        div
-
-        div class=panel warning-panel
-
-          h3Importanth3
-
-          p
-            Confirm that you have selected the
-            correct booking before cancelling
-            any itinerary.
-          p
-
-          label for=cancelPNRBooking Referencelabel
-
-          input
-            id=cancelPNR
-            maxlength=6
-            placeholder=ABC123
-            autocomplete=off
-          
-
-          label class=checkbox-row
-            input type=checkbox id=cancelConfirmation
-            span
-              I understand that XI cancels
-              the itinerary in the retrieved PNR.
-            span
-          label
-
-          button
-            class=btn btn-danger
-            id=generateCancel
-            disabled
-          
-            Generate Cancellation Commands
-          button
-
-        div
-
-        div id=cancelResultsdiv
-
-      section
-
-
-      !-- COMMAND LIBRARY --
-      section id=library class=page
-
-        div class=page-heading
-          span class=eyebrowREFERENCEspan
-          h2Amadeus Command Libraryh2
-          p
-            Find commonly used commands
-            and understand their purpose.
-          p
-        div
-
-        div class=panel
-
-          label for=commandSearchSearch Commandslabel
-
-          input
-            id=commandSearch
-            placeholder=Search AN, availability, PNR...
-          
-
-        div
-
-        div id=commandLibraryResultsdiv
-
-      section
-
-      div
-        id=globalStatus
-        class=status-message
-        role=status
-        aria-live=polite
-      div
-
-    main
-
-  div
-
-
-  !-- JAVASCRIPT FILES --
-  script src=app.jsscript
-  script src=availability.jsscript
-  script src=pnr.jsscript
-  script src=commands.jsscript
-  script src=jfe.jsscript
-
-body
-html
+    <!-- =====================================
+         HEADER
+    ====================================== -->
+
+    <header class="header">
+
+        <div class="brand">
+
+            <img
+                src="./ba-logo.png"
+                alt="British Airways"
+                class="ba-logo"
+            >
+
+            <div class="brand-text">
+
+                <h1>Ticketing Command Centre</h1>
+
+                <p>IOC Crew Control | Amadeus &amp; JFE Assistant</p>
+
+            </div>
+
+        </div>
+
+        <div class="header-actions">
+
+            <button
+                id="themeToggle"
+                class="theme-button"
+                type="button"
+                aria-label="Switch colour theme"
+            >
+                ◐ Theme
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================
+         APPLICATION LAYOUT
+    ====================================== -->
+
+    <div class="app-layout">
+
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-title">
+                WORKSPACE
+            </div>
+
+            <nav aria-label="Main navigation">
+
+                <button
+                    type="button"
+                    class="nav-item active"
+                    data-page="dashboard"
+                >
+                    Dashboard
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="normal"
+                >
+                    Normal Operations
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="resilience"
+                >
+                    Resilience Agreement
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="availability"
+                >
+                    Availability Search
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="protect"
+                >
+                    Protect Booking
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="cancel"
+                >
+                    Cancel Booking
+                </button>
+
+                <button
+                    type="button"
+                    class="nav-item"
+                    data-page="library"
+                >
+                    Command Library
+                </button>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <p>BA Ticketing Command Centre</p>
+
+                <span>Version 1.0</span>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =====================================
+             MAIN CONTENT
+        ====================================== -->
+
+        <main class="main-content">
+
+
+            <!-- =====================================
+                 DASHBOARD
+            ====================================== -->
+
+            <section id="dashboard" class="page active">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">WELCOME</span>
+
+                    <h2>Ticketing Command Centre</h2>
+
+                    <p>
+                        Generate Amadeus and JFE commands quickly,
+                        accurately and with guided instructions.
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+
+                    <!-- NORMAL OPERATIONS -->
+
+                    <button
+                        type="button"
+                        class="dashboard-card"
+                        data-page="normal"
+                    >
+
+                        <span class="card-number">01</span>
+
+                        <h3>Normal Operations</h3>
+
+                        <p>
+                            Generate positioning crew bookings
+                            using the standard JFE workflow.
+                        </p>
+
+                        <span class="card-link">
+                            Open Tool →
+                        </span>
+
+                    </button>
+
+
+                    <!-- RESILIENCE AGREEMENT -->
+
+                    <button
+                        type="button"
+                        class="dashboard-card resilience-card"
+                        data-page="resilience"
+                    >
+
+                        <span class="card-number">02</span>
+
+                        <h3>Resilience Agreement</h3>
+
+                        <p>
+                            Create crew bookings under the
+                            applicable resilience agreement.
+                        </p>
+
+                        <span class="card-link">
+                            Open Tool →
+                        </span>
+
+                    </button>
+
+
+                    <!-- AVAILABILITY SEARCH -->
+
+                    <button
+                        type="button"
+                        class="dashboard-card"
+                        data-page="availability"
+                    >
+
+                        <span class="card-number">03</span>
+
+                        <h3>Availability Search</h3>
+
+                        <p>
+                            Build Amadeus availability commands
+                            without memorising the entries.
+                        </p>
+
+                        <span class="card-link">
+                            Open Tool →
+                        </span>
+
+                    </button>
+
+
+                    <!-- PROTECT BOOKING -->
+
+                    <button
+                        type="button"
+                        class="dashboard-card"
+                        data-page="protect"
+                    >
+
+                        <span class="card-number">04</span>
+
+                        <h3>Protect Booking</h3>
+
+                        <p>
+                            Retrieve a PNR and generate the
+                            booking protection sequence.
+                        </p>
+
+                        <span class="card-link">
+                            Open Tool →
+                        </span>
+
+                    </button>
+
+
+                    <!-- CANCEL BOOKING -->
+
+                    <button
+                        type="button"
+                        class="dashboard-card"
+                        data-page="cancel"
+                    >
+
+                        <span class="card-number">05</span>
+
+                        <h3>Cancel Booking</h3>
+
+                        <p>
+                            Follow a guided PNR itinerary
+                            cancellation workflow.
+                        </p>
+
+                        <span class="card-link">
+                            Open Tool →
+                        </span>
+
+                    </button>
+
+
+                    <!-- COMMAND LIBRARY -->
+
+                    <button
+                        type="button"
+                        class="dashboard-card"
+                        data-page="library"
+                    >
+
+                        <span class="card-number">06</span>
+
+                        <h3>Command Library</h3>
+
+                        <p>
+                            Search Amadeus entries and understand
+                            what each command does.
+                        </p>
+
+                        <span class="card-link">
+                            Open Tool →
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <div class="info-banner">
+
+                    <strong>Important:</strong>
+
+                    This tool generates commands for use in Amadeus.
+                    It does not connect directly to live reservations
+                    or flight availability.
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 NORMAL OPERATIONS
+            ====================================== -->
+
+            <section id="normal" class="page">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">JFE BOOKING</span>
+
+                    <h2>Normal Operations</h2>
+
+                    <p>
+                        Generate positioning crew booking commands.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>Before You Begin</h3>
+
+                    <p>
+                        Please check flight availability,
+                        confirm the correct booking class
+                        and identify the flight number.
+                    </p>
+
+
+                    <div class="button-group">
+
+                        <button
+                            type="button"
+                            class="btn btn-secondary"
+                            data-page="availability"
+                        >
+                            Help Me Check Availability
+                        </button>
+
+
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            id="startNormal"
+                        >
+                            I've Checked Availability
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- JFE NORMAL OPERATIONS GENERATOR -->
+
+                <div id="normalBookingTool"></div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 RESILIENCE AGREEMENT
+            ====================================== -->
+
+            <section id="resilience" class="page">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">RESILIENCE</span>
+
+                    <h2>Resilience Agreement</h2>
+
+                    <p>
+                        Positioning crew booking under
+                        the resilience agreement.
+                    </p>
+
+                </div>
+
+
+                <div class="panel warning-panel">
+
+                    <h3>Resilience Booking Requirements</h3>
+
+                    <p>
+                        Tier 1, CAT 6, over 14 hours outbound.
+                    </p>
+
+
+                    <label class="checkbox-row">
+
+                        <input
+                            type="checkbox"
+                            id="resilienceCheck1"
+                        >
+
+                        <span>
+                            I confirm availability and the applicable
+                            booking class have been checked.
+                        </span>
+
+                    </label>
+
+
+                    <label class="checkbox-row">
+
+                        <input
+                            type="checkbox"
+                            id="resilienceCheck2"
+                        >
+
+                        <span>
+                            I confirm the booking meets the
+                            resilience agreement requirements.
+                        </span>
+
+                    </label>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="startResilience"
+                        disabled
+                    >
+                        Continue to Booking
+                    </button>
+
+                </div>
+
+
+                <!-- JFE RESILIENCE GENERATOR -->
+
+                <div id="resilienceBookingTool"></div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 AVAILABILITY SEARCH
+            ====================================== -->
+
+            <section id="availability" class="page">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">AMADEUS</span>
+
+                    <h2>Availability Search</h2>
+
+                    <p>
+                        Enter your route and select the
+                        required availability options.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>Flight Search Details</h3>
+
+
+                    <div class="form-grid">
+
+
+                        <!-- DEPARTURE -->
+
+                        <div class="form-field">
+
+                            <label for="availabilityFrom">
+                                From
+                            </label>
+
+                            <input
+                                type="text"
+                                id="availabilityFrom"
+                                maxlength="3"
+                                placeholder="LHR"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+
+                        <!-- DESTINATION -->
+
+                        <div class="form-field">
+
+                            <label for="availabilityTo">
+                                To
+                            </label>
+
+                            <input
+                                type="text"
+                                id="availabilityTo"
+                                maxlength="3"
+                                placeholder="BOM"
+                                autocomplete="off"
+                            >
+
+                        </div>
+
+
+                        <!-- TRAVEL DATE -->
+
+                        <div class="form-field">
+
+                            <label for="availabilityDate">
+                                Travel Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="availabilityDate"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="form-grid">
+
+
+                        <!-- SEARCH TYPE -->
+
+                        <div class="form-field">
+
+                            <label for="availabilityType">
+                                Search Type
+                            </label>
+
+                            <select id="availabilityType">
+
+                                <option value="AN">
+                                    Availability Now
+                                </option>
+
+                                <option value="SN">
+                                    Scheduled Flights
+                                </option>
+
+                                <option value="TN">
+                                    Timetable
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- AIRLINE FILTER -->
+
+                        <div class="form-field">
+
+                            <label for="airlineFilter">
+                                Airline Filter
+                            </label>
+
+                            <select id="airlineFilter">
+
+                                <option value="">
+                                    Standard Search
+                                </option>
+
+                                <option value="/A+BA">
+                                    British Airways Only
+                                </option>
+
+                                <option value="/A+YY">
+                                    Exclude Codeshares
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- ADVANCED OPTIONS -->
+
+                    <button
+                        type="button"
+                        id="advancedAvailabilityToggle"
+                        class="btn btn-secondary"
+                        aria-expanded="false"
+                        aria-controls="advancedAvailability"
+                    >
+                        Advanced Options
+                    </button>
+
+
+                    <div id="advancedAvailability" hidden>
+
+                        <div class="form-grid">
+
+
+                            <!-- CABIN -->
+
+                            <div class="form-field">
+
+                                <label for="availabilityCabin">
+                                    Cabin
+                                </label>
+
+                                <select id="availabilityCabin">
+
+                                    <option value="">
+                                        Any Cabin
+                                    </option>
+
+                                    <option value="C">
+                                        Club
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- BOOKING CLASS -->
+
+                            <div class="form-field">
+
+                                <label for="availabilityClass">
+                                    Booking Class
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="availabilityClass"
+                                    maxlength="1"
+                                    placeholder="J"
+                                >
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="button-group">
+
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            id="generateAvailability"
+                        >
+                            Generate Availability Command
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- AVAILABILITY RESULTS -->
+
+                <div class="panel result-panel">
+
+                    <h3>Generated Command</h3>
+
+
+                    <div class="command-output">
+
+                        <code id="availabilityResult">Enter your search details.</code>
+
+
+                        <button
+                            type="button"
+                            class="btn btn-copy"
+                            id="copyAvailability"
+                            disabled
+                        >
+                            Copy
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        id="availabilityDescription"
+                        class="description"
+                    ></p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 PROTECT BOOKING
+            ====================================== -->
+
+            <section id="protect" class="page">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">PNR MANAGEMENT</span>
+
+                    <h2>Protect Booking</h2>
+
+                    <p>
+                        Generate the commands required
+                        to protect an existing booking.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>Booking Protection</h3>
+
+                    <p>
+                        Retrieve the correct PNR before
+                        applying the protection entry.
+                    </p>
+
+
+                    <label for="protectPNR">
+                        Booking Reference
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="protectPNR"
+                        maxlength="6"
+                        placeholder="ABC123"
+                        autocomplete="off"
+                    >
+
+
+                    <div class="button-group">
+
+                        <button
+                            type="button"
+                            class="btn btn-primary"
+                            id="generateProtect"
+                        >
+                            Generate Protection Commands
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PROTECTION RESULTS -->
+
+                <div id="protectResults"></div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 CANCEL BOOKING
+            ====================================== -->
+
+            <section id="cancel" class="page">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">PNR MANAGEMENT</span>
+
+                    <h2>Cancel Booking</h2>
+
+                    <p>
+                        Generate the Amadeus commands
+                        required to cancel an itinerary.
+                    </p>
+
+                </div>
+
+
+                <div class="panel warning-panel">
+
+                    <h3>Important: Cancellation</h3>
+
+                    <p>
+                        Confirm that you have selected the
+                        correct booking before cancelling
+                        any itinerary.
+                    </p>
+
+
+                    <label for="cancelPNR">
+                        Booking Reference
+                    </label>
+
+
+                    <input
+                        type="text"
+                        id="cancelPNR"
+                        maxlength="6"
+                        placeholder="ABC123"
+                        autocomplete="off"
+                    >
+
+
+                    <label class="checkbox-row">
+
+                        <input
+                            type="checkbox"
+                            id="cancelConfirmation"
+                        >
+
+                        <span>
+                            I understand that XI cancels
+                            the itinerary in the retrieved PNR.
+                        </span>
+
+                    </label>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-danger"
+                        id="generateCancel"
+                        disabled
+                    >
+                        Generate Cancellation Commands
+                    </button>
+
+                </div>
+
+
+                <!-- CANCELLATION RESULTS -->
+
+                <div id="cancelResults"></div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 AMADEUS COMMAND LIBRARY
+            ====================================== -->
+
+            <section id="library" class="page">
+
+                <div class="page-heading">
+
+                    <span class="eyebrow">REFERENCE</span>
+
+                    <h2>Amadeus Command Library</h2>
+
+                    <p>
+                        Find commonly used commands
+                        and understand their purpose.
+                    </p>
+
+                </div>
+
+
+                <div class="panel">
+
+                    <h3>Search Commands</h3>
+
+
+                    <label for="commandSearch">
+                        Search by Command or Description
+                    </label>
+
+
+                    <input
+                        type="search"
+                        id="commandSearch"
+                        placeholder="Search AN, availability, PNR..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <!-- COMMAND LIBRARY RESULTS -->
+
+                <div id="commandLibraryResults"></div>
+
+            </section>
+
+
+
+            <!-- =====================================
+                 GLOBAL NOTIFICATIONS
+            ====================================== -->
+
+            <div
+                id="globalStatus"
+                class="status-message"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+
+        </main>
+
+    </div>
+
+
+
+    <!-- =====================================
+         JAVASCRIPT FILES
+    ====================================== -->
+
+    <script src="./app.js"></script>
+
+    <script src="./availability.js"></script>
+
+    <script src="./pnr.js"></script>
+
+    <script src="./commands.js"></script>
+
+    <script src="./jfe.js"></script>
+
+
+</body>
+
+</html>
